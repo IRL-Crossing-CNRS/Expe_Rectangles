@@ -56,8 +56,7 @@ ui <- fluidPage(
           headers: { 
             'Content-Type': 'application/json',
             'apikey': message.apikey,
-            'Authorization': 'Bearer ' + message.apikey,
-            'Prefer': 'return=representation'
+            'Prefer': 'return=minimal'
           },
           body: JSON.stringify({ payload: message.data }) 
         });
@@ -221,8 +220,8 @@ server <- function(input, output, session) {
     
     rv$results <- rbind(rv$results, res)
     donnees_json <- jsonlite::toJSON(as.list(res), auto_unbox = TRUE)
-    url_supabase <- "https://qxtwohbxebliooeaypez.supabase.co/rest/v1/data_tall_tallest" 
-    cle_supabase <- "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF4dHdvaGJ4ZWJsaW9vZWF5cGV6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk1NjgwMTcsImV4cCI6MjA5NTE0NDAxN30.OKqzq8_li-YX5oKuK7VbpDCzPtsQK5kBHlE08M43QeY"
+    url_supabase <- "https://lgofzybgckgnppunwlrd.supabase.co/rest/v1/data_tall_tallest" 
+    cle_supabase <- "sb_publishable_ti9SzuUTWOWOK0FM4AJkxw_cQfW1GbI"
     
     session$sendCustomMessage("send_data_to_supabase", list(url = url_supabase, apikey = cle_supabase, data = donnees_json)) 
     
@@ -236,8 +235,8 @@ server <- function(input, output, session) {
   observeEvent(input$submit_comment_btn, {
     res_comment <- data.frame(p_id = rv$part_id, linguistic_form = rv$condition, age = rv$age, sex = rv$sex, nationality = rv$nationality, dist_type = "COMMENT", pres_order = "", set_size = NA, trial_num = 999, time_sec = NA, confidence = NA, mean_total = NA, sd_total = NA, median_total = NA, count_sel = NA, mean_sel = NA, min_height_sel = NA, presentation_ranks = "", presentation_heights = "", selection_ranks = "", selection_heights = "", selection_positions = "", final_comment = input$final_comment)
     donnees_json_c <- jsonlite::toJSON(as.list(res_comment), auto_unbox = TRUE)
-    url_supabase <- "https://qxtwohbxebliooeaypez.supabase.co/rest/v1/data_tall_tallest" 
-    cle_supabase <- "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF4dHdvaGJ4ZWJsaW9vZWF5cGV6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk1NjgwMTcsImV4cCI6MjA5NTE0NDAxN30.OKqzq8_li-YX5oKuK7VbpDCzPtsQK5kBHlE08M43QeY"
+    url_supabase <- "https://lgofzybgckgnppunwlrd.supabase.co/rest/v1/data_tall_tallest"
+    cle_supabase <- "sb_publishable_ti9SzuUTWOWOK0FM4AJkxw_cQfW1GbI"
     
     session$sendCustomMessage("send_data_to_supabase", list(url = url_supabase, apikey = cle_supabase, data = donnees_json_c)) 
     rv$phase <- "end"
