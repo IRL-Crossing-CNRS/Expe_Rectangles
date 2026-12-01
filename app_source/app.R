@@ -30,17 +30,17 @@ generer_donnees <- function(n, type) {
   while((n_bas + n_mid + n_top) > n) n_bas <- n_bas - 1
   
   if (type == "Trimodal T") {
-    cluster_bas <- rnorm(n_bas, mean = 25.7, sd = 1.5) 
-    cluster_mid <- rnorm(n_mid, mean = 58.0, sd = 1.5) 
-    cluster_top <- rnorm(n_top, mean = 74.3, sd = 1.5) 
+    cluster_bas <- rnorm(n_bas, mean = 23.0, sd = 0.8) 
+    cluster_mid <- rnorm(n_mid, mean = 54.0, sd = 0.8) 
+    cluster_top <- rnorm(n_top, mean = 75.0, sd = 0.8) 
     valeurs <- c(cluster_bas, cluster_mid, cluster_top)
     return(sample(valeurs))
   } 
   
   if (type == "Trimodal S") {
-    cluster_bas <- rnorm(n_bas, mean = 25.7, sd = 1.5) 
-    cluster_mid <- rnorm(n_mid, mean = 42.0, sd = 1.5) 
-    cluster_top <- rnorm(n_top, mean = 74.3, sd = 1.5) 
+    cluster_bas <- rnorm(n_bas, mean = 20.0, sd = 0.8) 
+    cluster_mid <- rnorm(n_mid, mean = 30.5, sd = 0.8) 
+    cluster_top <- rnorm(n_top, mean = 78.3, sd = 0.8) 
     valeurs <- c(cluster_bas, cluster_mid, cluster_top)
     return(sample(valeurs))
   }
